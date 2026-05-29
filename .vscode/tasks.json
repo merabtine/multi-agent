@@ -1,0 +1,50 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "1 - Compiler",
+            "type": "process",
+            "command": "javac",
+            "args": [
+                "-cp",
+                "lib\\jade.jar",
+                "-d",
+                "out",
+                "--source",
+                "16",
+                "-encoding",
+                "UTF-8",
+                "src\\fr\\esi\\ct\\ReputationManagerAgent.java",
+                "src\\fr\\esi\\ct\\GameBoardAgent.java",
+                "src\\fr\\esi\\ct\\CTPlayerAgent.java",
+                "src\\fr\\esi\\ct\\MainScenario.java"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$javac"
+        },
+        {
+            "label": "2 - Lancer le jeu",
+            "type": "process",
+            "command": "java",
+            "args": [
+                "-cp",
+                "out;lib\\jade.jar",
+                "-Xss2m",
+                "-Dfile.encoding=UTF-8",
+                "fr.esi.ct.MainScenario"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "1 - Compiler",
+            "group": "test",
+            "problemMatcher": []
+        }
+    ]
+}

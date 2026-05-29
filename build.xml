@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Colored Trails — fichier Ant
+  Usage :
+    ant compile   → compiler les sources
+    ant run       → compiler et lancer
+    ant clean     → supprimer les .class
+-->
+<project name="ColoredTrails" default="run" basedir=".">
+
+    <property name="src.dir"   value="src"/>
+    <property name="out.dir"   value="out"/>
+    <property name="lib.dir"   value="lib"/>
+    <property name="jade.jar"  value="${lib.dir}/jade.jar"/>
+    <property name="main.class" value="fr.esi.ct.MainScenario"/>
+
+    <!-- ── Initialisation ──────────────────────────────────────── -->
+    <target name="init">
+        <mkdir dir="${out.dir}"/>
+        <available file="${jade.jar}" property="jade.available"/>
+        <fail unless="jade.available"
+              message="JADE introuvable ! Copiez jade.jar dans ${lib.dir}/"/>
+    </target>
+
+    <!-- ── Compilation ─────────────────────────────────────────── -->
+    <target name="compile" depends="init" description="Compile les sources">
+        <javac srcdir="${src.dir}"
+               destdir="${out.dir}"
+               classpath="${jade.jar}"
+               includeantruntime="false"
+               release="16"
+               encoding="UTF-8">
+            <compilerarg value="-Xlint:unchecked"/>
+        </javac>
+        <echo message="✅ Compilation terminée."/>
+    </target>
+
+    <!-- ── Lancement ────────────────────────────────────────────── -->
+    <target name="run" depends="compile" description="Lance le jeu">
+        <java classname="${main.class}"
+              classpath="${out.dir}:${jade.jar}"
+              fork="true"
+              failonerror="true">
+            <jvmarg value="-Xss2m"/>
+            <sysproperty key="file.encoding" value="UTF-8"/>
+        </java>
+    </target>
+
+    <!-- ── Nettoyage ─────────────────────────────────────────────── -->
+    <target name="clean" description="Supprime les .class">
+        <delete dir="${out.dir}"/>
+        <echo message="🧹 Nettoyage effectué."/>
+    </target>
+
+</project>

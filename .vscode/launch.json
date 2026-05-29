@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Lancer ColoredTrails",
+            "request": "launch",
+            "mainClass": "fr.esi.ct.MainScenario",
+            "projectName": "ct_final",
+            "classPaths": [
+                "${workspaceFolder}/out",
+                "${workspaceFolder}/lib/jade.jar"
+            ],
+            "vmArgs": "-Xss2m -Dfile.encoding=UTF-8",
+            "console": "integratedTerminal"
+        }
+    ]
+}
