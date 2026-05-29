@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Colored Trails — Système Multi-Agents (JADE)
 
 ## Prérequis
@@ -105,3 +106,6 @@ ct_final/
 ├── build.xml            ← Build Ant (alternatif)
 └── run.sh               ← Script Bash (alternatif)
 ```
+=======
+# multi-agent
+>>>>>>> 234b505ec6fe6afe0cd8c60f88e1e7c750e72e06
